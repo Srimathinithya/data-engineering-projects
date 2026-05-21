@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres_telemetry:
+    image: postgres:15-alpine
+    container_name: telemetry_postgres
+    environment:
+      POSTGRES_DB: telemetry_db
+      POSTGRES_USER: telemetry_user
+      POSTGRES_PASSWORD: telemetry_password123
+    ports:
+      - "5435:5432"
+    volumes:
+      - telemetry_pgdata:/var/lib/postgresql/data
+
+volumes:
+  telemetry_pgdata:

@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres_analytics:
+    image: postgres:15-alpine
+    container_name: competitor_analytics_postgres
+    environment:
+      POSTGRES_DB: analytics_db
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: analytics_password123
+    ports:
+      - "5434:5432"
+    volumes:
+      - analytics_pgdata:/var/lib/postgresql/data
+
+volumes:
+  analytics_pgdata:

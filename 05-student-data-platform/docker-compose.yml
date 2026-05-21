@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mongodb_platform:
+    image: mongo:6.0
+    container_name: student_platform_mongodb
+    ports:
+      - "27018:27017" # Run MongoDB on a dedicated local port
+    environment:
+      MONGO_INITDB_DATABASE: student_db
+    volumes:
+      - student_mongodata:/data/db
+
+  api_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student_fastapi_app
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URI=mongodb://mongodb_platform:27017/
+      - MONGO_DB=student_db
+    depends_on:
+      - mongodb_platform
+
+volumes:
+  student_mongodata:

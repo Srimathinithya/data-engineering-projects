@@ -1,0 +1,40 @@
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# Database & datasets
+*.db
+*.sqlite
+data/*.csv
+data/*.json
+raw_logs/*.csv
+enrollment_uploads.csv
+
+# Logs & temp files
+*.log
+migration.log
+
+# IDE files
+.vscode/
+.idea/
+
+# LocalStack/Docker volumes
+pgdata/
+mongodata/
+miniodata/
+dw_pgdata/
+analytics_pgdata/
+student_mongodata/
+telemetry_pgdata/
+sales_pgdata/
+ingest_mongodata/
+ingest_redisdata/
+mlruns/

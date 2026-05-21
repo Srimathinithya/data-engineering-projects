@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres_dw:
+    image: postgres:15-alpine
+    container_name: attendance_dw_postgres
+    environment:
+      POSTGRES_DB: attendance_dw
+      POSTGRES_USER: dw_admin
+      POSTGRES_PASSWORD: dw_password123
+    ports:
+      - "5433:5432" # Custom local port to prevent clashes with other databases
+    volumes:
+      - dw_pgdata:/var/lib/postgresql/data
+
+volumes:
+  dw_pgdata:

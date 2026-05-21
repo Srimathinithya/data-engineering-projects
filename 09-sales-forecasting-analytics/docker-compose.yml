@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres_sales:
+    image: postgres:15-alpine
+    container_name: sales_analytics_postgres
+    environment:
+      POSTGRES_DB: sales_db
+      POSTGRES_USER: sales_analyst
+      POSTGRES_PASSWORD: sales_password123
+    ports:
+      - "5436:5432"
+    volumes:
+      - sales_pgdata:/var/lib/postgresql/data
+
+volumes:
+  sales_pgdata:
